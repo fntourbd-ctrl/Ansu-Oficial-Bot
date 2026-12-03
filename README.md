@@ -1,23 +1,17 @@
-# LN Username Admin Telegram Bot
+Deploy on Render Background Worker.
+Build: pip install -r requirements.txt
+Start: python bot.py
+Environment variable: BOT_TOKEN only. Firebase URL is preconfigured.
 
-Render Background Worker. No admin password, no Firebase JSON, no service-account key.
+Owner: @lnsupportteam
+No slash commands needed for admin tasks:
+- Add New Button -> choose Link/Text -> enter title -> enter link or text.
+- Manage Buttons -> tap button to delete.
+- Broadcast -> type message and send.
+- Join Channel -> type channel name.
+Bot must be channel admin for membership verification.
 
-## Deploy
-1. Upload these files to GitHub.
-2. Render -> New -> Background Worker -> connect repository.
-3. Build command: `pip install -r requirements.txt`
-4. Start command: `python bot.py`
-5. Environment variable: `BOT_TOKEN` = token from BotFather.
-6. Firebase URL is already configured in render.yaml.
-
-## Use
-- Owner Telegram username: @lnsupportteam
-- Send `/start` to bot from that Telegram account to see Admin Panel.
-- Add a button: `TITLE | url | https://example.com`
-- Add a text button: `TITLE | text | Message to show`
-- `/admin` opens admin panel.
-- Manage Buttons lets you delete existing buttons.
-
-## Important
-This build checks the Telegram username supplied by Telegram updates, as requested. Username-based ownership is weaker than numeric Telegram ID: if the username changes or is reassigned, access behavior changes. Firebase REST writes require your database rules to allow unauthenticated writes. If reads are open but writes are denied, saving buttons/users will fail; no client code can bypass Firebase rules.
-This starter currently supports URL and text buttons. Telegram file uploads, APK delivery, nested menus and broadcast are not included in this minimal build.
+User flow: /start -> join channel -> verify -> menu.
+Firebase Realtime Database rules must permit REST reads and writes.
+Owner check is by Telegram username as requested; this is less secure than numeric Telegram ID.
+This build currently supports Link and Text buttons; APK/file upload and nested submenus are not yet included.
